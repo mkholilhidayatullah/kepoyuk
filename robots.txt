@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mkholilhidayatullah.github.io/kepoyuk/sitemap.xml
+Sitemap: https://kepoyuk.pages.dev/sitemap.xml
