@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KepoYuk — Tes Dirimu, Tantang Temanmu! Kuis Kepribadian & Hiburan Seru</title>
+<meta name="description" content="KepoYuk: ikuti kuis kepribadian dan hiburan seru — seberapa dewasa, seberapa bucin, tipe mahasiswa, bahasa cinta, dan lainnya. Temukan hasilmu dan bagikan ke teman!">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="KepoYuk — Tes Dirimu, Tantang Temanmu!">
+<meta property="og:description" content="Kuis kepribadian & hiburan seru untuk anak muda Indonesia. Tes dirimu, tantang temanmu, bagikan hasilnya!">
+<meta name="theme-color" content="#7138E8">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>">
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"KepoYuk","description":"Platform kuis kepribadian dan hiburan untuk anak muda Indonesia.","inLanguage":"id","potentialAction":{"@type":"SearchAction","target":"index.html?q={query}","query-input":"required name=query"}}
+</script>
+</head>
+<body>
+<div id="site-header"></div>
+
+<section class="hero"><div class="wrap hero-in">
+  <div>
+    <h1>Tes Dirimu,<br>Tantang <span class="hl">Temanmu!</span></h1>
+    <p>Ikuti berbagai kuis seru, temukan kepribadianmu, dan bagikan hasilnya!</p>
+    <a class="btn" href="#semua">Mulai Kuis Sekarang →</a>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <div style="text-align:center">
+      <div style="font-size:110px;line-height:1">🧑‍🎓👩‍🎓</div>
+      <span class="bubble">Yuk Tes!</span>
+    </div>
+  </div>
+</div></section>
+
+<div class="wrap cats"><div class="row" id="cats"></div></div>
+
+<main class="wrap">
+  <section class="block" id="populer">
+    <div class="sec-head"><h2>🔥 Kuis Populer</h2><a href="#semua">Lihat Semua →</a></div>
+    <div class="grid" id="pop-grid"></div>
+  </section>
+
+  <div class="ad-slot" aria-hidden="true">Ruang Iklan — area ini disiapkan untuk Google AdSense setelah situs memenuhi kebijakan &amp; persyaratan AdSense.</div>
+
+  <section class="block" id="terbaru">
+    <div class="sec-head"><h2>✨ Kuis Terbaru</h2></div>
+    <div class="grid" id="new-grid"></div>
+  </section>
+
+  <section class="block" id="semua">
+    <div class="sec-head"><h2>🎯 Semua Kuis</h2></div>
+    <div class="grid" id="all-grid"></div>
+  </section>
+
+  <section class="block">
+    <div class="share-banner">
+      <div class="big">🏆</div>
+      <div><h3>Sudah mencoba kuisnya?</h3><p>Jangan lupa bagikan hasilmu ke teman-temanmu!</p></div>
+      <div class="spacer">
+        <a class="btn" id="share-site" target="_blank" rel="noopener" href="#">Bagikan Sekarang ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+document.getElementById('share-site').href = 'https://wa.me/?text=' + encodeURIComponent('Cobain KepoYuk yuk! Kuis kepribadian seru: tes dirimu, tantang temanmu! ' + location.href);
+</script>
+</body>
+</html>
