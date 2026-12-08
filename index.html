@@ -33,8 +33,8 @@
       <a class="btn ghost" href="#populer">Kuis Populer</a>
     </div>
     <div class="hero-stats">
-      <span><b>10</b> Kuis Seru</span>
-      <span><b>60</b> Pertanyaan</span>
+      <span><b>20</b> Kuis Seru</span>
+      <span><b>120</b> Pertanyaan</span>
       <span><b>100%</b> Gratis</span>
     </div>
   </div>
@@ -80,6 +80,26 @@
   </section>
 
   <section class="block">
+    <div class="coin-strip">
+      <div class="mascot-wrap"><img src="assets/img/mascot.png" alt="Si Kepo, maskot KepoYuk"></div>
+      <div>
+        <h3>Kumpulkan Koin Kepo, Naik Level!</h3>
+        <p>Setiap kuis yang kamu selesaikan dan setiap hasil yang kamu bagikan memberimu Koin Kepo. Kumpulkan terus untuk naik level dari Kepo Pemula sampai Legenda Kepo — dan pakai buat ikut giveaway KepoYuk.</p>
+        <div class="coin-steps">
+          <span><b>+10</b> koin: selesaikan kuis pertama kali</span>
+          <span><b>+2</b> koin: main ulang kuis</span>
+          <span><b>+5</b> koin: bagikan hasil ke WhatsApp</span>
+        </div>
+      </div>
+      <div class="spacer">
+        <a class="btn" href="pages/skor.html">Skor Saya</a>
+        <a class="btn ghost" href="pages/giveaway.html">Ikut Giveaway</a>
+      </div>
+      <p class="fineprint">Koin Kepo adalah poin hiburan semata — tidak bisa ditukar dengan uang atau barang apa pun.</p>
+    </div>
+  </section>
+
+  <section class="block">
     <div class="share-banner">
       <div class="mascot-wrap"><img src="assets/img/mascot.png" alt="Si Kepo, maskot KepoYuk"></div>
       <div><h3>Sudah mencoba kuisnya?</h3><p>Jangan lupa bagikan hasilmu ke teman-temanmu dan tantang mereka balik!</p></div>
@@ -88,11 +108,22 @@
       </div>
     </div>
   </section>
+
+  <section class="block">
+    <div class="giveaway-banner">
+      <div class="gift-ic"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#171638" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4"/><path d="M5 12v9h14v-9"/><path d="M12 8v13"/><path d="M12 8s-4.5.2-6.2-1C4.4 5.9 4.9 3.5 6.6 3.1 9 2.6 12 8 12 8z"/><path d="M12 8s4.5.2 6.2-1c1.4-1.1.9-3.5-.8-3.9C15 2.6 12 8 12 8z"/></svg></div>
+      <div><h3>Giveaway KepoYuk Segera Dibuka!</h3><p>Hadiah berpool tetap yang diumumkan di awal periode. Periode pertama dibuka setelah penghasilan iklan pertama cair — kumpulkan Koin Kepo dari sekarang biar siap!</p></div>
+      <div class="spacer">
+        <a class="btn kuning" href="pages/giveaway.html">Lihat Giveaway →</a>
+      </div>
+    </div>
+  </section>
 </main>
 
 <div id="site-footer"></div>
 <script src="assets/js/data.js"></script>
 <script src="assets/js/site.js"></script>
+<script src="assets/js/coins.js"></script>
 <script src="assets/js/app.js"></script>
 <script>
 document.getElementById('share-site').href = 'https://wa.me/?text=' + encodeURIComponent('Cobain KepoYuk yuk! Kuis kepribadian seru: tes dirimu, tantang temanmu! ' + location.href);

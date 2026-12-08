@@ -26,4 +26,6 @@
   <url><loc>https://kepoyuk.pages.dev/pages/kontak.html</loc><changefreq>yearly</changefreq><priority>0.5</priority></url>
   <url><loc>https://kepoyuk.pages.dev/pages/privasi.html</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
   <url><loc>https://kepoyuk.pages.dev/pages/disclaimer.html</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://kepoyuk.pages.dev/pages/skor.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://kepoyuk.pages.dev/pages/giveaway.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>

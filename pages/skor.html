@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skor Saya — Koin Kepo & Level — KepoYuk</title>
+<meta name="description" content="Lihat saldo Koin Kepo, level, dan lencana kuis yang sudah kamu selesaikan di KepoYuk. Koin Kepo adalah poin hiburan, bukan uang.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#7138E8">
+<link rel="icon" type="image/png" href="../assets/img/mascot.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+<main class="page">
+<h1>Skor Saya</h1>
+
+<div class="score-hero">
+  <img class="mascot" src="../assets/img/mascot.png" alt="Si Kepo, maskot KepoYuk">
+  <div class="score-balance">
+    <svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#FFC531" stroke="#F5A623" stroke-width="1.6"/><path d="M12 5.5l1.9 3.9 4.3.6-3.1 3 0.7 4.3L12 15.2l-3.8 2.1 0.7-4.3-3.1-3 4.3-.6z" fill="#171638"/></svg>
+    <span class="num" id="score-coins">0</span>
+    <span class="lbl">Koin<br>Kepo</span>
+  </div>
+  <div><span class="level-name" id="score-level">Kepo Pemula</span></div>
+  <div class="level-progress"><i id="score-progress" style="width:0%"></i></div>
+  <p class="level-note" id="score-level-note"></p>
+</div>
+
+<div class="score-stats">
+  <div class="stat-card"><b id="stat-done">0/20</b><span>Kuis diselesaikan</span></div>
+  <div class="stat-card"><b id="stat-plays">0</b><span>Total penyelesaian</span></div>
+  <div class="stat-card"><b id="stat-shared">0</b><span>Hasil dibagikan</span></div>
+</div>
+
+<h2>Tangga Level</h2>
+<div class="level-ladder" id="level-ladder"></div>
+
+<h2>Lencana Kuis</h2>
+<p>Selesaikan kuis untuk membuka lencananya. Lencana berwarna artinya kuis sudah pernah kamu selesaikan; yang masih abu-abu menunggu untuk dimainkan.</p>
+<div class="badge-grid" id="badge-grid"></div>
+
+<div class="device-note">
+  <b>Catatan:</b> papan skor ini tersimpan <b>hanya di perangkatmu</b> (di browser ini) — bukan peringkat global dan tidak dibandingkan dengan pemain lain. Koin Kepo adalah <b>poin hiburan semata</b>: tidak punya nilai tukar, <b>tidak bisa ditukar dengan uang</b> atau barang, dan hanya dipakai untuk level, lencana, serta syarat ikut <a href="giveaway.html">giveaway KepoYuk</a>.
+</div>
+
+<p style="margin-top:20px"><a class="btn" href="../index.html#semua">Main Kuis &amp; Kumpulkan Koin →</a></p>
+</main>
+<div id="site-footer"></div>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/coins.js"></script>
+<script>
+(function(){
+  var CATIMG = {
+    'Kepribadian': '../assets/img/cat-kepribadian.png',
+    'Asmara': '../assets/img/cat-asmara.png',
+    'Hiburan': '../assets/img/cat-hiburan.png',
+    'Mahasiswa': '../assets/img/cat-mahasiswa.png'
+  };
+  var coins = KYCoins.getCoins();
+  var done = KYCoins.getDone();
+  var shared = KYCoins.getShared();
+  var quizzes = window.QUIZZES || [];
+  var lv = KYCoins.levelFor(coins);
+
+  document.getElementById('score-coins').textContent = coins;
+  document.getElementById('score-level').textContent = lv.name;
+  document.getElementById('score-progress').style.width = Math.round(lv.progress * 100) + '%';
+  document.getElementById('score-level-note').textContent = lv.isMax
+    ? 'Kamu sudah di level tertinggi. Luar biasa, Legenda Kepo!'
+    : lv.toNext + ' koin lagi menuju level ' + lv.nextName + ' (' + lv.nextMin + ' koin).';
+
+  var doneIds = Object.keys(done);
+  var totalPlays = doneIds.reduce(function(s, k){ return s + (done[k] || 0); }, 0);
+  document.getElementById('stat-done').textContent = doneIds.length + '/' + quizzes.length;
+  document.getElementById('stat-plays').textContent = totalPlays;
+  document.getElementById('stat-shared').textContent = Object.keys(shared).length;
+
+  document.getElementById('level-ladder').innerHTML = KYCoins.LEVELS.map(function(L, i){
+    return '<span class="' + (i <= lv.index ? 'on' : '') + '">' + L.name + ' • <b>' + L.min + '</b></span>';
+  }).join('');
+
+  document.getElementById('badge-grid').innerHTML = quizzes.map(function(q){
+    var count = done[q.id] || 0;
+    var earned = count > 0;
+    var cover = CATIMG[q.category] || '../assets/img/hero.png';
+    return '<div class="badge-card ' + (earned ? 'earned' : 'locked') + '">' +
+      '<img loading="lazy" src="' + cover + '" alt="Ilustrasi kuis ' + q.title + '">' +
+      '<h4>' + q.title + '</h4>' +
+      '<span class="b-status">' + (earned ? '✓ Terbuka' : '🔒 Terkunci') + '</span>' +
+      (count > 1 ? '<br><span class="b-count">Diselesaikan ' + count + '×</span>' : '') +
+      '</div>';
+  }).join('');
+})();
+</script>
+</body>
+</html>

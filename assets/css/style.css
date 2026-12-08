@@ -171,3 +171,82 @@ footer.site a:hover{color:var(--kuning)}
 .empty{padding:34px;text-align:center;color:var(--muted);background:#fff;border-radius:var(--radius);box-shadow:var(--shadow-sm)}
 .empty img{border-radius:20px}
 .hidden{display:none!important}
+
+/* ---------- coin chip (header) ---------- */
+.coin-chip{display:inline-flex;align-items:center;gap:7px;background:#FFF7E0;border:1.5px solid var(--kuning);color:var(--navy);font-weight:800;font-size:14.5px;padding:6px 13px 6px 9px;border-radius:999px;box-shadow:var(--shadow-sm);transition:.15s;flex:none}
+.coin-chip:hover{transform:translateY(-1px);background:#FFEFBE}
+.coin-chip svg{flex:none}
+.coin-chip .coin-label{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:#9A7410}
+@media(max-width:520px){.coin-chip .coin-label{display:none}.coin-chip{padding:6px 10px 6px 8px}}
+
+/* ---------- coin toast ---------- */
+.coin-toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,90px) rotate(-2deg);z-index:99;display:flex;align-items:center;gap:9px;background:var(--navy);color:#fff;font-family:var(--font-display);font-weight:600;font-size:16.5px;padding:12px 20px 12px 14px;border-radius:999px;box-shadow:0 16px 34px rgba(23,22,56,.35);border:2px solid var(--kuning);opacity:0;pointer-events:none;transition:transform .35s cubic-bezier(.2,1.6,.4,1),opacity .3s}
+.coin-toast.show{transform:translate(-50%,0) rotate(-2deg);opacity:1}
+
+/* ---------- coin strip (homepage) ---------- */
+.coin-strip{position:relative;background:linear-gradient(120deg,#FFF7E0,#FFF1C4);border:2px solid var(--kuning);border-radius:26px;padding:24px 26px;display:flex;gap:22px;align-items:center;flex-wrap:wrap;overflow:hidden;box-shadow:0 10px 26px rgba(255,197,49,.28)}
+.coin-strip .mascot-wrap{flex:none;width:92px;height:92px;border-radius:50%;background:#fff;border:3px solid var(--kuning);overflow:hidden;display:grid;place-items:center}
+.coin-strip .mascot-wrap img{width:100%;height:100%;object-fit:cover}
+.coin-strip h3{color:var(--navy);font-size:22px;margin-bottom:4px}
+.coin-strip p{color:#5C5320;font-size:14.5px;max-width:56ch}
+.coin-steps{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.coin-steps span{background:#fff;border:1.5px solid #F3DFA0;color:var(--navy);font-weight:700;font-size:13px;padding:6px 12px;border-radius:999px}
+.coin-steps b{color:var(--ungu)}
+.coin-strip .spacer{margin-left:auto;display:flex;gap:9px;flex-wrap:wrap}
+.coin-strip .fineprint{flex-basis:100%;font-size:12px;color:#8A7A35;font-weight:600}
+
+/* ---------- giveaway banner (homepage) ---------- */
+.giveaway-banner{position:relative;background:var(--ungu);background-image:radial-gradient(rgba(255,255,255,.14) 1.6px, transparent 1.7px);background-size:22px 22px;border-radius:26px;padding:26px;display:flex;gap:20px;align-items:center;flex-wrap:wrap;overflow:hidden}
+.giveaway-banner .gift-ic{flex:none;width:72px;height:72px;border-radius:22px;background:var(--kuning);display:grid;place-items:center;box-shadow:0 10px 22px rgba(0,0,0,.18);transform:rotate(-5deg)}
+.giveaway-banner h3{color:#fff;font-size:21px}
+.giveaway-banner p{color:#E3D9FF;font-size:14.5px;max-width:52ch}
+.giveaway-banner .spacer{margin-left:auto}
+
+/* ---------- skor page ---------- */
+.score-hero{background:linear-gradient(125deg,var(--ungu),var(--ungu-deep));border-radius:28px;padding:28px 26px;color:#fff;text-align:center;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.score-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(rgba(255,255,255,.13) 1.6px, transparent 1.7px);background-size:22px 22px;pointer-events:none}
+.score-hero .mascot{width:92px;height:92px;object-fit:cover;border-radius:28px;border:4px solid #fff;box-shadow:var(--shadow);transform:rotate(-4deg);background:var(--ungu-soft);position:relative}
+.score-balance{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:12px;position:relative}
+.score-balance .num{font-family:var(--font-display);font-weight:700;font-size:52px;line-height:1}
+.score-balance .lbl{font-weight:800;text-transform:uppercase;letter-spacing:1px;font-size:13px;color:#E3D9FF;text-align:left;line-height:1.3}
+.level-name{display:inline-block;background:var(--kuning);color:var(--navy);font-family:var(--font-display);font-weight:700;font-size:18px;padding:8px 20px;border-radius:12px;margin-top:14px;transform:rotate(-1.4deg);box-shadow:0 8px 18px rgba(0,0,0,.2);position:relative}
+.level-progress{height:14px;background:rgba(255,255,255,.25);border-radius:99px;overflow:hidden;margin:18px auto 8px;max-width:440px;position:relative}
+.level-progress i{display:block;height:100%;background:var(--kuning);border-radius:99px;transition:width .5s}
+.level-note{font-size:13.5px;color:#E3D9FF;font-weight:600;position:relative}
+.score-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+@media(max-width:640px){.score-stats{grid-template-columns:1fr}}
+.stat-card{background:#fff;border:1.5px solid #F1EAFF;border-radius:20px;box-shadow:var(--shadow-sm);padding:18px;text-align:center}
+.stat-card b{display:block;font-family:var(--font-display);font-weight:700;font-size:27px;color:var(--navy)}
+.stat-card span{font-size:13px;color:var(--muted);font-weight:700}
+.level-ladder{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.level-ladder span{background:#fff;border:1.5px solid var(--line);color:var(--muted);font-weight:700;font-size:13px;padding:7px 13px;border-radius:999px}
+.level-ladder span.on{background:var(--ungu);border-color:var(--ungu);color:#fff}
+.level-ladder span b{color:inherit}
+.badge-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:6px}
+@media(max-width:820px){.badge-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:520px){.badge-grid{grid-template-columns:repeat(2,1fr)}}
+.badge-card{background:#fff;border:1.5px solid #F1EAFF;border-radius:18px;overflow:hidden;box-shadow:var(--shadow-sm);text-align:center;padding-bottom:12px}
+.badge-card img{width:100%;height:86px;object-fit:cover;display:block}
+.badge-card h4{font-size:13.5px;line-height:1.3;color:var(--navy);padding:10px 10px 4px;font-weight:600}
+.badge-card .b-status{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.4px}
+.badge-card.earned .b-status{color:#1E9E62}
+.badge-card.locked img{filter:grayscale(1);opacity:.45}
+.badge-card.locked h4{color:var(--muted)}
+.badge-card.locked .b-status{color:var(--muted)}
+.badge-card .b-count{display:inline-block;background:var(--ungu-soft);color:var(--ungu-dark);font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;margin-top:4px}
+.device-note{background:#FFF7E0;border:1.5px dashed var(--kuning-dark);border-radius:16px;padding:15px 17px;font-size:14px;color:#5C5320;margin-top:22px}
+.device-note b{color:var(--navy)}
+
+/* ---------- giveaway page ---------- */
+.pool-card{background:linear-gradient(125deg,var(--navy),#2A2860);border-radius:26px;padding:28px 26px;color:#fff;text-align:center;box-shadow:var(--shadow);position:relative;overflow:hidden;margin-bottom:8px}
+.pool-card::before{content:"";position:absolute;inset:0;background:radial-gradient(rgba(255,255,255,.11) 1.6px, transparent 1.7px);background-size:22px 22px;pointer-events:none}
+.pool-card .pool-label{font-weight:800;text-transform:uppercase;letter-spacing:1.2px;font-size:12.5px;color:var(--kuning);position:relative}
+.pool-card .pool-amount{font-family:var(--font-display);font-weight:700;font-size:clamp(28px,6vw,42px);margin:8px 0 6px;position:relative}
+.pool-card p{color:#C9C7EA;font-size:14.5px;max-width:52ch;margin:0 auto;position:relative}
+.step-list{counter-reset:step;list-style:none;padding:0}
+.step-list li{counter-increment:step;position:relative;background:#fff;border:1.5px solid #F1EAFF;border-radius:18px;box-shadow:var(--shadow-sm);padding:16px 18px 16px 66px;margin-bottom:12px;color:#45455F}
+.step-list li::before{content:counter(step);position:absolute;left:16px;top:14px;width:36px;height:36px;border-radius:12px;background:var(--ungu);color:#fff;font-family:var(--font-display);font-weight:700;font-size:17px;display:grid;place-items:center}
+.step-list li b{color:var(--navy)}
+.faq-item{background:#fff;border:1.5px solid #F1EAFF;border-radius:16px;padding:15px 18px;margin-bottom:11px;box-shadow:var(--shadow-sm)}
+.faq-item h3{font-size:16px;color:var(--navy);margin-bottom:4px}
+.faq-item p{margin:0;font-size:14.5px}

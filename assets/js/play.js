@@ -41,6 +41,8 @@
   function renderResult(){
     var r = winner();
     try{ localStorage.setItem('kepoyuk_result_'+quiz.id, r.name); }catch(_){}
+    var coinGain = 0;
+    if(window.KYCoins) coinGain = KYCoins.awardComplete(quiz.id);
     var shareText = 'Hasilku di kuis "'+quiz.title+'" di KepoYuk: '+r.name+' '+r.emoji+'\n'+r.desc+'\nKamu berani coba? Tebak hasilmu bakal beda!';
     root.innerHTML =
       '<div class="result-card"><img class="result-img" src="assets/img/result.png" alt="Ilustrasi perayaan hasil kuis KepoYuk">'+
@@ -50,12 +52,23 @@
       '<div class="challenge"><b>Tantang temanmu!</b><br>Siapa tahu mereka dapat hasil yang berbeda!</div>'+
       '<div class="result-actions">'+
         '<button class="btn" id="dl">Download Hasil</button>'+
-        '<a class="btn green" target="_blank" rel="noopener" href="'+KYwa(shareText+'\n'+location.origin+location.pathname+'?id='+quiz.id)+'">Bagikan via WhatsApp</a>'+
+        '<a class="btn green" id="share-wa" target="_blank" rel="noopener" href="'+KYwa(shareText+'\n'+location.origin+location.pathname+'?id='+quiz.id)+'">Bagikan via WhatsApp</a>'+
         '<button class="btn light" id="again">Main Lagi</button>'+
         '<a class="btn ghost" href="index.html">Lihat Kuis Lainnya</a>'+
       '</div></div>';
     document.getElementById('again').addEventListener('click', function(){ scores=[0,0,0,0]; cur=0; renderQ(); });
     document.getElementById('dl').addEventListener('click', function(){ downloadCard(r); });
+    var shareBtn = document.getElementById('share-wa');
+    if(shareBtn) shareBtn.addEventListener('click', function(){
+      // Koin hanyalah bonus klik — tautan WhatsApp tetap terbuka seperti biasa.
+      if(window.KYCoins){
+        var sg = KYCoins.awardShare(quiz.id);
+        if(sg > 0) setTimeout(function(){ KYCoins.toast('+'+sg+' Koin Kepo!'); }, 500);
+      }
+    });
+    if(window.KYCoins && coinGain > 0){
+      setTimeout(function(){ KYCoins.toast('+'+coinGain+' Koin Kepo!'); }, 450);
+    }
     window.scrollTo({top:0, behavior:'smooth'});
   }
 
