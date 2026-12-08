@@ -3,9 +3,12 @@
   var path = location.pathname;
   var inPages = path.indexOf('/pages/') !== -1;
   var base = inPages ? '../' : '';
+  var searchSvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"></circle><path d="M16 16 L21 21"></path></svg>';
+  var logoMark = '<img class="mark" src="'+base+'assets/img/mascot.png" alt="Si Kepo, maskot KepoYuk">';
+  var wordmark = 'Kepo<span class="yuk">Yuk</span>';
   var header = ''+
   '<header class="site"><div class="wrap nav">'+
-    '<a class="logo" href="'+base+'index.html"><span class="mark">🧠</span>KepoYuk</a>'+
+    '<a class="logo" href="'+base+'index.html">'+logoMark+wordmark+'</a>'+
     '<button class="burger" id="burger" aria-label="Menu">☰</button>'+
     '<nav class="main" id="mainnav">'+
       '<a href="'+base+'index.html">Beranda</a>'+
@@ -15,13 +18,13 @@
     '</nav>'+
     '<form class="searchbox" id="searchform" action="'+base+'index.html" method="get">'+
       '<input type="search" name="q" id="searchinput" placeholder="Cari kuis..." aria-label="Cari kuis">'+
-      '<button type="submit" aria-label="Cari">🔍</button>'+
+      '<button type="submit" aria-label="Cari">'+searchSvg+'</button>'+
     '</form>'+
   '</div></header>';
   var footer = ''+
   '<footer class="site"><div class="wrap">'+
     '<div class="cols">'+
-      '<div><a class="logo" href="'+base+'index.html"><span class="mark">🧠</span>KepoYuk</a>'+
+      '<div><a class="logo" href="'+base+'index.html">'+logoMark+wordmark+'</a>'+
       '<p style="margin-top:10px;font-size:14px">Tes, Temukan, Bagikan!<br>Kuis kepribadian & hiburan seru buat anak muda Indonesia. Untuk hiburan saja, bukan tes ilmiah.</p></div>'+
       '<div><h4>Menu</h4><a href="'+base+'index.html">Beranda</a><a href="'+base+'index.html#populer">Kuis Populer</a><a href="'+base+'index.html#semua">Semua Kuis</a></div>'+
       '<div><h4>Tentang</h4><a href="'+base+'pages/tentang.html">Tentang Kami</a><a href="'+base+'pages/kontak.html">Kontak</a></div>'+

@@ -4,11 +4,19 @@
   var params = new URLSearchParams(location.search);
   var state = { cat: 'Semua', q: (params.get('q') || '').toLowerCase() };
 
+  var CATIMG = {
+    'Kepribadian': 'assets/img/cat-kepribadian.png',
+    'Asmara': 'assets/img/cat-asmara.png',
+    'Hiburan': 'assets/img/cat-hiburan.png',
+    'Mahasiswa': 'assets/img/cat-mahasiswa.png'
+  };
   function card(q){
-    return '<article class="card"><div class="thumb '+q.theme+'">'+q.emoji+
+    var cover = CATIMG[q.category] || 'assets/img/hero.png';
+    return '<article class="card"><div class="thumb '+q.theme+'"><img class="cover" loading="lazy" src="'+cover+'" alt="Ilustrasi kuis '+q.title+'">'+
+      '<span class="cat">'+q.category+'</span>'+
       (q.isNew ? '<span class="badge-new">BARU</span>' : '')+
-      '</div><div class="body"><span class="cat">'+q.category+'</span><h3>'+q.title+'</h3>'+
-      '<span class="meta">👁 '+KYfmt(q.plays)+' kali dimainkan • '+q.questions.length+' pertanyaan</span>'+
+      '</div><div class="body"><h3>'+q.title+'</h3>'+
+      '<span class="meta">'+KYfmt(q.plays)+' kali dimainkan • '+q.questions.length+' pertanyaan</span>'+
       '<a class="play" href="main.html?id='+q.id+'">Main Sekarang →</a></div></article>';
   }
   function render(){

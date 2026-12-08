@@ -4,10 +4,11 @@
   var quiz = (window.QUIZZES||[]).filter(function(q){return q.id===id;})[0];
   var root = document.getElementById('play-root');
   if(!quiz){
-    root.innerHTML = '<div class="empty"><h2>Kuis tidak ditemukan 😢</h2><p>Link-nya mungkin salah atau kuisnya sudah dipindah.</p><p style="margin-top:12px"><a class="btn" href="index.html">← Kembali ke Beranda</a></p></div>';
+    root.innerHTML = '<div class="empty"><img src="assets/img/mascot.png" alt="Si Kepo, maskot KepoYuk" style="width:110px;height:110px;object-fit:cover;margin-bottom:10px"><h2>Kuis tidak ditemukan</h2><p>Link-nya mungkin salah atau kuisnya sudah dipindah.</p><p style="margin-top:14px"><a class="btn" href="index.html">← Kembali ke Beranda</a></p></div>';
     return;
   }
   document.title = quiz.title + ' — KepoYuk';
+  var mascotImg = new Image(); mascotImg.src = 'assets/img/mascot.png';
   var scores = [0,0,0,0], cur = 0, locked = false;
 
   function renderQ(){
@@ -19,7 +20,7 @@
       '<div class="progress"><i style="width:'+pct+'%"></i></div>'+
       '<span class="qmeta">Pertanyaan '+(cur+1)+' dari '+quiz.questions.length+'</span>'+
       '<div class="qcard"><h2>'+q.q+'</h2><div id="opts">'+
-      q.options.map(function(o,i){ return '<button class="opt" data-i="'+i+'">'+o.t+'</button>'; }).join('')+
+      q.options.map(function(o,i){ return '<button class="opt" data-i="'+i+'"><span class="letter">'+'ABCD'[i]+'</span><span>'+o.t+'</span></button>'; }).join('')+
       '</div></div>';
     document.getElementById('opts').addEventListener('click', function(e){
       var b = e.target.closest('[data-i]'); if(!b || locked) return; locked = true;
@@ -42,14 +43,15 @@
     try{ localStorage.setItem('kepoyuk_result_'+quiz.id, r.name); }catch(_){}
     var shareText = 'Hasilku di kuis "'+quiz.title+'" di KepoYuk: '+r.name+' '+r.emoji+'\n'+r.desc+'\nKamu berani coba? Tebak hasilmu bakal beda!';
     root.innerHTML =
-      '<div class="result-card"><div class="face">'+r.emoji+'</div>'+
+      '<div class="result-card"><img class="result-img" src="assets/img/result.png" alt="Ilustrasi perayaan hasil kuis KepoYuk">'+
+      '<img class="result-mascot" src="assets/img/mascot.png" alt="Si Kepo, maskot KepoYuk">'+
       '<h2>Hasil Tes Kamu!</h2><div class="result-name">'+r.name+'</div>'+
       '<p>'+r.desc+'</p>'+
-      '<div class="challenge">👥 <b>Tantang temanmu!</b><br>Siapa tahu mereka dapat hasil yang berbeda!</div>'+
+      '<div class="challenge"><b>Tantang temanmu!</b><br>Siapa tahu mereka dapat hasil yang berbeda!</div>'+
       '<div class="result-actions">'+
-        '<button class="btn" id="dl">⬇ Download Hasil</button>'+
-        '<a class="btn green" target="_blank" rel="noopener" href="'+KYwa(shareText+'\n'+location.origin+location.pathname+'?id='+quiz.id)+'">💬 Bagikan via WhatsApp</a>'+
-        '<button class="btn light" id="again">↻ Main Lagi</button>'+
+        '<button class="btn" id="dl">Download Hasil</button>'+
+        '<a class="btn green" target="_blank" rel="noopener" href="'+KYwa(shareText+'\n'+location.origin+location.pathname+'?id='+quiz.id)+'">Bagikan via WhatsApp</a>'+
+        '<button class="btn light" id="again">Main Lagi</button>'+
         '<a class="btn ghost" href="index.html">Lihat Kuis Lainnya</a>'+
       '</div></div>';
     document.getElementById('again').addEventListener('click', function(){ scores=[0,0,0,0]; cur=0; renderQ(); });
@@ -72,21 +74,34 @@
     var c = document.createElement('canvas'); c.width = 1080; c.height = 1350;
     var x = c.getContext('2d');
     var grad = x.createLinearGradient(0,0,1080,1350);
-    grad.addColorStop(0,'#8b5cf6'); grad.addColorStop(1,'#5B25C9');
+    grad.addColorStop(0,'#7138E8'); grad.addColorStop(1,'#4C1DAB');
     x.fillStyle = grad; x.fillRect(0,0,1080,1350);
-    x.fillStyle = 'rgba(255,255,255,.14)';
-    x.beginPath(); x.arc(120,140,170,0,7); x.fill();
-    x.beginPath(); x.arc(990,1180,220,0,7); x.fill();
+    x.fillStyle = 'rgba(255,255,255,.13)';
+    x.beginPath(); x.arc(110,150,180,0,7); x.fill();
+    x.beginPath(); x.arc(1000,1200,230,0,7); x.fill();
+    x.fillStyle = '#FFC531';
+    x.beginPath(); x.arc(930,180,54,0,7); x.fill();
+    x.beginPath(); x.arc(140,1130,34,0,7); x.fill();
     x.fillStyle = '#fff'; x.textAlign = 'center';
-    x.font = '800 44px Arial'; x.fillText('🧠 KepoYuk', 540, 130);
-    x.font = '700 40px Arial'; x.fillText('Hasil Tes Kamu!', 540, 250);
-    x.font = '170px Arial'; x.fillText(r.emoji, 540, 500);
-    x.font = '900 74px Arial';
-    var y = wrap(x, r.name, 540, 650, 880, 84);
-    x.font = '400 42px Arial';
+    x.font = '700 52px Fredoka, Arial'; x.fillText('KepoYuk', 540, 128);
+    x.font = '600 40px Fredoka, Arial'; x.fillStyle = '#E9E1FF'; x.fillText('Hasil Tes Kamu!', 540, 248);
+    x.fillStyle = '#fff';
+    if(mascotImg.complete && mascotImg.naturalWidth){
+      x.save();
+      x.beginPath(); x.arc(540,430,118,0,7); x.clip();
+      x.drawImage(mascotImg, 422, 312, 236, 236);
+      x.restore();
+      x.lineWidth = 10; x.strokeStyle = '#FFC531';
+      x.beginPath(); x.arc(540,430,118,0,7); x.stroke();
+    } else {
+      x.font = '150px Arial'; x.fillText(r.emoji, 540, 490);
+    }
+    x.font = '700 72px Fredoka, Arial';
+    var y = wrap(x, r.name, 540, 660, 880, 84);
+    x.font = '400 42px "Plus Jakarta Sans", Arial';
     wrap(x, r.desc, 540, y+30, 860, 58);
-    x.font = '700 40px Arial'; x.fillText(quiz.title, 540, 1150);
-    x.font = '400 36px Arial'; x.fillStyle = '#e6dcff';
+    x.font = '600 40px Fredoka, Arial'; x.fillText(quiz.title, 540, 1150);
+    x.font = '400 36px "Plus Jakarta Sans", Arial'; x.fillStyle = '#E6DCFF';
     x.fillText('Tes Dirimu, Tantang Temanmu! • KepoYuk • by Ky.id', 540, 1225);
     var a = document.createElement('a');
     a.download = 'hasil-kepoyuk-'+quiz.id+'.png';

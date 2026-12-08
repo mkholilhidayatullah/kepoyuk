@@ -9,8 +9,12 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="KepoYuk — Tes Dirimu, Tantang Temanmu!">
 <meta property="og:description" content="Kuis kepribadian & hiburan seru untuk anak muda Indonesia. Tes dirimu, tantang temanmu, bagikan hasilnya!">
+<meta property="og:image" content="https://kepoyuk.pages.dev/assets/img/hero.png">
 <meta name="theme-color" content="#7138E8">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>">
+<link rel="icon" type="image/png" href="assets/img/mascot.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"KepoYuk","description":"Platform kuis kepribadian dan hiburan untuk anak muda Indonesia.","inLanguage":"id","potentialAction":{"@type":"SearchAction","target":"index.html?q={query}","query-input":"required name=query"}}
@@ -21,44 +25,66 @@
 
 <section class="hero"><div class="wrap hero-in">
   <div>
+    <span class="sticker"><i></i>Kuis seru buat anak muda Indonesia</span>
     <h1>Tes Dirimu,<br>Tantang <span class="hl">Temanmu!</span></h1>
     <p>Ikuti berbagai kuis seru, temukan kepribadianmu, dan bagikan hasilnya!</p>
-    <a class="btn" href="#semua">Mulai Kuis Sekarang →</a>
-  </div>
-  <div class="hero-art" aria-hidden="true">
-    <div style="text-align:center">
-      <div style="font-size:110px;line-height:1">🧑‍🎓👩‍🎓</div>
-      <span class="bubble">Yuk Tes!</span>
+    <div class="hero-cta">
+      <a class="btn" href="#semua">Mulai Kuis Sekarang →</a>
+      <a class="btn ghost" href="#populer">Kuis Populer</a>
     </div>
+    <div class="hero-stats">
+      <span><b>10</b> Kuis Seru</span>
+      <span><b>60</b> Pertanyaan</span>
+      <span><b>100%</b> Gratis</span>
+    </div>
+  </div>
+  <div class="hero-art">
+    <div class="frame"><img src="assets/img/hero.png" alt="Ilustrasi dua pelajar Indonesia tertawa sambil bermain kuis KepoYuk di ponsel" fetchpriority="high"></div>
+    <span class="float-badge badge-tes">Yuk Tes!</span>
+    <span class="float-badge badge-gratis">Gratis!</span>
+    <img class="hero-mascot" src="assets/img/mascot.png" alt="Si Kepo, maskot KepoYuk">
   </div>
 </div></section>
 
+<div class="marquee" aria-hidden="true"><div class="track" id="marquee-track">
+  <span>SEBERAPA BUCIN KAMU? <b>✦</b> BAHASA CINTA <b>✦</b> TIPE MAHASISWA <b>✦</b> SEBERAPA DEWASA KAMU? <b>✦</b> GAYA BELAJAR <b>✦</b> KAMU DI TONGKRONGAN <b>✦</b> SEBERAPA FOKUS? <b>✦</b> BERANI COBA HAL BARU? <b>✦</b></span>
+</div></div>
+
 <div class="wrap cats"><div class="row" id="cats"></div></div>
 
+<div class="wrap">
+  <div class="cat-tiles" id="cat-tiles">
+    <button class="cat-tile" data-cat="Kepribadian"><img src="assets/img/cat-kepribadian.png" alt="Ilustrasi kategori Kepribadian" loading="lazy"><span class="tile-body"><b>Kepribadian</b><span>2 kuis</span></span></button>
+    <button class="cat-tile" data-cat="Asmara"><img src="assets/img/cat-asmara.png" alt="Ilustrasi kategori Asmara" loading="lazy"><span class="tile-body"><b>Asmara</b><span>2 kuis</span></span></button>
+    <button class="cat-tile" data-cat="Hiburan"><img src="assets/img/cat-hiburan.png" alt="Ilustrasi kategori Hiburan" loading="lazy"><span class="tile-body"><b>Hiburan</b><span>3 kuis</span></span></button>
+    <button class="cat-tile" data-cat="Mahasiswa"><img src="assets/img/cat-mahasiswa.png" alt="Ilustrasi kategori Mahasiswa" loading="lazy"><span class="tile-body"><b>Mahasiswa</b><span>3 kuis</span></span></button>
+  </div>
+</div>
+
 <main class="wrap">
-  <section class="block" id="populer">
-    <div class="sec-head"><h2>🔥 Kuis Populer</h2><a href="#semua">Lihat Semua →</a></div>
+  <section class="block band" id="populer">
+    <div class="sec-head"><h2>Paling <span class="u">Populer</span> Minggu Ini</h2><a href="#semua">Lihat Semua →</a></div>
     <div class="grid" id="pop-grid"></div>
   </section>
 
   <div class="ad-slot" aria-hidden="true">Ruang Iklan — area ini disiapkan untuk Google AdSense setelah situs memenuhi kebijakan &amp; persyaratan AdSense.</div>
 
   <section class="block" id="terbaru">
-    <div class="sec-head"><h2>✨ Kuis Terbaru</h2></div>
+    <div class="sec-head"><h2>Baru <span class="u">Rilis</span></h2></div>
     <div class="grid" id="new-grid"></div>
   </section>
 
   <section class="block" id="semua">
-    <div class="sec-head"><h2>🎯 Semua Kuis</h2></div>
+    <div class="sec-head"><h2>Semua <span class="u">Kuis</span></h2></div>
     <div class="grid" id="all-grid"></div>
   </section>
 
   <section class="block">
     <div class="share-banner">
-      <div class="big">🏆</div>
-      <div><h3>Sudah mencoba kuisnya?</h3><p>Jangan lupa bagikan hasilmu ke teman-temanmu!</p></div>
+      <div class="mascot-wrap"><img src="assets/img/mascot.png" alt="Si Kepo, maskot KepoYuk"></div>
+      <div><h3>Sudah mencoba kuisnya?</h3><p>Jangan lupa bagikan hasilmu ke teman-temanmu dan tantang mereka balik!</p></div>
       <div class="spacer">
-        <a class="btn" id="share-site" target="_blank" rel="noopener" href="#">Bagikan Sekarang ↗</a>
+        <a class="btn kuning" id="share-site" target="_blank" rel="noopener" href="#">Bagikan Sekarang ↗</a>
       </div>
     </div>
   </section>
@@ -70,6 +96,15 @@
 <script src="assets/js/app.js"></script>
 <script>
 document.getElementById('share-site').href = 'https://wa.me/?text=' + encodeURIComponent('Cobain KepoYuk yuk! Kuis kepribadian seru: tes dirimu, tantang temanmu! ' + location.href);
+// marquee: duplicate content for a seamless loop
+var mt = document.getElementById('marquee-track'); mt.innerHTML += mt.innerHTML;
+// category tiles: reuse the existing chip filter in app.js
+document.querySelectorAll('.cat-tile').forEach(function(t){
+  t.addEventListener('click', function(){
+    var chip = document.querySelector('#cats [data-cat="' + t.getAttribute('data-cat') + '"]');
+    if(chip) chip.click();
+  });
+});
 </script>
 </body>
 </html>
