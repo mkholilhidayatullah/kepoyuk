@@ -44,8 +44,12 @@
 <div class="badge-grid" id="badge-grid"></div>
 
 <div class="device-note">
-  <b>Catatan:</b> papan skor ini tersimpan <b>hanya di perangkatmu</b> (di browser ini) — bukan peringkat global dan tidak dibandingkan dengan pemain lain. Koin Kepo adalah <b>poin hiburan semata</b>: tidak punya nilai tukar, <b>tidak bisa ditukar dengan uang</b> atau barang, dan hanya dipakai untuk level, lencana, serta syarat ikut <a href="giveaway.html">giveaway KepoYuk</a>.
+  <b>Catatan:</b> skor pribadi di atas tersimpan <b>hanya di perangkatmu</b> (di browser ini). Koin Kepo adalah <b>poin hiburan semata</b>: tidak punya nilai tukar, <b>tidak bisa ditukar dengan uang</b> atau barang, dan hanya dipakai untuk level, lencana, serta syarat ikut <a href="giveaway.html">giveaway KepoYuk</a>. Peringkat global untuk pemain yang masuk dengan akun Google ada di bagian Papan Skor Global di bawah.
 </div>
+
+<h2>Papan Skor Global</h2>
+<p>Peringkat pemain KepoYuk dari mana-mana yang <strong>masuk dengan akun Google</strong>. Berbeda dari skor pribadi di atas, saldo di papan ini disimpan di server dan dihitung dengan aturan anti-curang di server — tidak bisa diubah dari browser.</p>
+<div id="global-leaderboard"></div>
 
 <p style="margin-top:20px"><a class="btn" href="../index.html#semua">Main Kuis &amp; Kumpulkan Koin →</a></p>
 </main>
@@ -53,6 +57,8 @@
 <script src="../assets/js/data.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/coins.js"></script>
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/auth.js"></script>
 <script>
 (function(){
   var CATIMG = {
@@ -95,6 +101,51 @@
       (count > 1 ? '<br><span class="b-count">Diselesaikan ' + count + '×</span>' : '') +
       '</div>';
   }).join('');
+})();
+</script>
+<script>
+// Papan Skor Global: diambil dari server (Supabase) lewat auth.js.
+// Selama config.js masih kosong, tampilkan catatan "segera hadir" — tanpa error.
+(function(){
+  var box = document.getElementById('global-leaderboard');
+  if(!box) return;
+  var cfg = window.KEPOYUK_CONFIG || {};
+  if(!cfg.SUPABASE_URL || !cfg.SUPABASE_ANON_KEY){
+    box.innerHTML = '<div class="lb-note">🏆 <b>Segera hadir!</b> Login dengan Google sedang kami siapkan. Setelah aktif, pemain yang masuk bisa mengumpulkan koin di server dan namanya tampil di papan skor global ini. Sementara itu, koinmu tetap tercatat aman di perangkatmu.</div>';
+    return;
+  }
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function load(){
+    if(!window.KEPOYUK_AUTH) return;
+    KEPOYUK_AUTH.fetchLeaderboard(20).then(function(rows){
+      if(!rows){
+        box.innerHTML = '<div class="lb-note">Papan skor belum bisa dimuat saat ini. Coba muat ulang halaman ini sebentar lagi ya.</div>';
+        return;
+      }
+      if(!rows.length){
+        box.innerHTML = '<div class="lb-note">Belum ada pemain di papan skor global. Jadilah yang pertama — masuk dengan Google, lalu selesaikan kuis pertamamu!</div>';
+        return;
+      }
+      box.innerHTML = '<div class="lb-list">' + rows.map(function(r, i){
+        var lv = KYCoins.levelFor(r.coins || 0);
+        var avatar = (typeof r.avatar_url === 'string' && /^https:\/\//i.test(r.avatar_url)) ? r.avatar_url : '../assets/img/mascot.png';
+        return '<div class="lb-row' + (i < 3 ? ' top' : '') + '">' +
+          '<span class="lb-rank">' + (i + 1) + '</span>' +
+          '<img class="lb-avatar" src="' + esc(avatar) + '" alt="" loading="lazy" referrerpolicy="no-referrer">' +
+          '<span><span class="lb-name">' + esc(r.display_name || 'Pemain') + '</span><br><span class="lb-level">' + esc(lv.name) + '</span></span>' +
+          '<span class="lb-coins">' + (r.coins || 0) + ' koin</span></div>';
+      }).join('') + '</div>';
+    });
+  }
+  box.innerHTML = '<div class="lb-note">Memuat papan skor…</div>';
+  if(window.KEPOYUK_AUTH){
+    KEPOYUK_AUTH.whenReady().then(load);
+    KEPOYUK_AUTH.onChange(load); // segarkan setelah login/logout
+  }
 })();
 </script>
 </body>

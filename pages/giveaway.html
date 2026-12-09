@@ -31,6 +31,7 @@
   <li><b>Bagikan hasilmu ke WhatsApp.</b> Klik tombol "Bagikan via WhatsApp" di halaman hasil kuis — dapat bonus +5 koin (sekali per kuis) dan teman-temanmu bisa ikut main.</li>
   <li><b>Daftar saat periode dibuka.</b> Nanti, ketika periode giveaway resmi dibuka, tombol pendaftaran WhatsApp di halaman ini akan aktif. Klik tombol itu dan kirim pesan pendaftarannya — selesai, kamu terdaftar.</li>
 </ol>
+<div class="turnstile-slot" id="turnstile-slot"></div>
 <p><a class="btn green" id="wa-giveaway" target="_blank" rel="noopener" href="#">💬 Daftar via WhatsApp (saat periode dibuka)</a></p>
 
 <h2>Cara Pemenang Dipilih</h2>
@@ -51,7 +52,7 @@
 </div>
 <div class="faq-item">
   <h3>Di mana skor dan koinku tersimpan?</h3>
-  <p>Hanya di browser perangkatmu sendiri (LocalStorage), tidak dikirim ke server kami. Saat mendaftar giveaway lewat WhatsApp, kamulah yang menyampaikan skormu kepada kami.</p>
+  <p>Kalau kamu main sebagai tamu: hanya di browser perangkatmu sendiri (LocalStorage), tidak dikirim ke mana-mana. Kalau kamu masuk dengan akun Google, saldo koin akunmu disimpan di server kami supaya bisa tampil di papan skor global dan tidak hilang saat ganti perangkat — jawaban kuismu sendiri tetap diproses di perangkatmu. Saat mendaftar giveaway lewat WhatsApp, kamulah yang menyampaikan skormu kepada kami.</p>
 </div>
 
 <p style="margin-top:20px"><a class="btn" href="skor.html">Lihat Skor Saya →</a> <a class="btn ghost" href="../index.html#semua">Mulai Main Kuis</a></p>
@@ -59,8 +60,40 @@
 <div id="site-footer"></div>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/coins.js"></script>
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/auth.js"></script>
 <script>
 document.getElementById('wa-giveaway').href = 'https://wa.me/?text=' + encodeURIComponent('Halo KepoYuk! Saya mau daftar Giveaway KepoYuk. Nama saya: ');
+
+// ---------------------------------------------------------------------------
+// Cloudflare Turnstile (anti-bot untuk pendaftaran giveaway).
+// Widget HANYA dirender bila TURNSTILE_SITE_KEY di config.js sudah diisi;
+// selama kosong, tidak ada apa pun yang tampil di slot ini.
+// PENTING: token dari widget ini tersimpan di window.KEPOYUK_TURNSTILE_TOKEN,
+// tapi verifikasi token yang sesungguhnya WAJIB terjadi di server (secret key
+// tidak boleh ada di browser). Selama pendaftaran masih lewat WhatsApp manual,
+// widget ini berfungsi sebagai lapisan gesekan tambahan untuk bot — penegakan
+// penuh aktif setelah alur pendaftaran server-side tersambung (lihat
+// INTEGRATION-NOTES.md).
+// ---------------------------------------------------------------------------
+(function(){
+  var cfg = window.KEPOYUK_CONFIG || {};
+  var slot = document.getElementById('turnstile-slot');
+  if(!cfg.TURNSTILE_SITE_KEY || !slot) return;
+  window.kyTurnstileOnload = function(){
+    if(!window.turnstile) return;
+    window.turnstile.render('#turnstile-slot', {
+      sitekey: cfg.TURNSTILE_SITE_KEY,
+      callback: function(token){ window.KEPOYUK_TURNSTILE_TOKEN = token; },
+      'expired-callback': function(){ window.KEPOYUK_TURNSTILE_TOKEN = null; }
+    });
+  };
+  var s = document.createElement('script');
+  s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?onload=kyTurnstileOnload&render=explicit';
+  s.async = true;
+  s.defer = true;
+  document.head.appendChild(s);
+})();
 </script>
 </body>
 </html>

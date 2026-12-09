@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kebijakan Privasi — KepoYuk</title>
-<meta name="description" content="Kebijakan privasi KepoYuk: kami tidak mengumpulkan data pribadi; jawaban kuis diproses lokal di perangkatmu.">
+<meta name="description" content="Kebijakan privasi KepoYuk: jawaban kuis diproses lokal; bila kamu masuk dengan Google, kami menyimpan nama, foto profil, dan saldo Koin Kepo untuk papan skor.">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#7138E8">
 <link rel="icon" type="image/png" href="../assets/img/mascot.png">
@@ -19,20 +19,25 @@
 <h1>Kebijakan Privasi</h1>
 <p>Terakhir diperbarui: 9 Desember 2026.</p>
 <h2>Data yang kami kumpulkan</h2>
-<p>KepoYuk <strong>tidak mengumpulkan, menyimpan, atau mengirim data pribadi</strong> pengunjung ke server mana pun. Situs ini adalah situs statis tanpa basis data pengguna dan tanpa formulir pendaftaran.</p>
+<p>Bermain sebagai <strong>tamu</strong> tidak memerlukan data pribadi apa pun — jawaban kuis diproses langsung di perangkatmu.</p>
+<p>Bila kamu memilih <strong>masuk dengan Google</strong>, kami menerima dan menyimpan data berikut di basis data kami (Supabase): alamat email akun Google-mu (untuk keperluan login), nama tampilan dan foto profil dari akun Google-mu (ditampilkan di papan skor), serta catatan permainanmu (kuis yang diselesaikan, dibagikan, dan saldo Koin Kepo). Data ini dipakai hanya untuk menjalankan fitur login, koin server, dan papan skor. Kami tidak menjual data ini dan tidak membagikannya ke pihak lain selain penyedia infrastruktur kami (Google untuk proses login, Supabase untuk penyimpanan, Cloudflare untuk hosting dan keamanan).</p>
+<p>Kamu dapat meminta penghapusan akun dan datamu kapan saja lewat halaman Kontak; penghapusan akun akan menghapus profil dan catatan permainanmu dari basis data kami.</p>
 <h2>Penyimpanan lokal (LocalStorage)</h2>
 <p>Jawaban dan hasil kuis diproses langsung di browser perangkatmu. Situs dapat menyimpan penanda sederhana di LocalStorage perangkatmu (misalnya waktu terakhir bermain dan hasil terakhir per kuis) agar fitur situs berfungsi. Data itu tidak meninggalkan perangkatmu dan dapat kamu hapus kapan saja lewat pengaturan browser.</p>
 <h2>Koin &amp; skor (Koin Kepo)</h2>
-<p>Fitur Koin Kepo dan halaman Skor Saya juga bekerja sepenuhnya secara lokal: saldo koin, daftar kuis yang sudah kamu selesaikan, dan catatan hasil yang kamu bagikan disimpan <strong>hanya di LocalStorage browser perangkatmu sendiri</strong>. Data tersebut <strong>tidak pernah dikirim ke server</strong> kami atau pihak mana pun, tidak dapat dilihat oleh pengunjung lain, dan hilang bila kamu membersihkan data browser. Koin Kepo adalah poin hiburan tanpa nilai tukar dan bukan alat pembayaran.</p>
+<p>Sebagai <strong>tamu</strong>, Koin Kepo bekerja sepenuhnya secara lokal: saldo koin, daftar kuis yang sudah kamu selesaikan, dan catatan hasil yang kamu bagikan disimpan <strong>hanya di LocalStorage browser perangkatmu sendiri</strong>, tidak dikirim ke server, tidak dapat dilihat pengunjung lain, dan hilang bila kamu membersihkan data browser.</p>
+<p>Bila kamu <strong>masuk dengan Google</strong>, saldo Koin Kepo dan catatan penyelesaian kuismu disimpan di server kami agar tidak dapat diubah dari browser dan dapat tampil di papan skor global (yang terlihat oleh pengunjung lain hanya nama tampilan, foto profil, dan jumlah koinmu). Koin Kepo adalah poin hiburan tanpa nilai tukar dan bukan alat pembayaran.</p>
 <h2>Tautan keluar &amp; berbagi</h2>
 <p>Tombol berbagi membuka aplikasi/layanan pihak ketiga (misalnya WhatsApp). Setelah kamu meninggalkan KepoYuk, kebijakan privasi layanan tersebut yang berlaku.</p>
 <h2>Iklan</h2>
-<p>Apabila di kemudian hari situs ini menampilkan iklan (misalnya Google AdSense), penyedia iklan dapat menggunakan cookie sesuai kebijakan mereka. Halaman ini akan diperbarui sebelum iklan ditayangkan.</p>
+<p>Situs ini menampilkan iklan dari jaringan iklan pihak ketiga (saat ini Monetag; di kemudian hari dapat termasuk Google AdSense). Penyedia iklan dapat menggunakan cookie dan teknologi serupa untuk menayangkan dan mengukur iklan sesuai kebijakan privasi mereka masing-masing.</p>
 <h2>Perubahan</h2>
 <p>Kebijakan ini dapat diperbarui sewaktu-waktu; versi terbaru selalu tersedia di halaman ini.</p>
 </main>
 <div id="site-footer"></div>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/coins.js"></script>
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/auth.js"></script>
 </body>
 </html>

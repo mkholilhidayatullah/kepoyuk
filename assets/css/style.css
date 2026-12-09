@@ -250,3 +250,26 @@ footer.site a:hover{color:var(--kuning)}
 .faq-item{background:#fff;border:1.5px solid #F1EAFF;border-radius:16px;padding:15px 18px;margin-bottom:11px;box-shadow:var(--shadow-sm)}
 .faq-item h3{font-size:16px;color:var(--navy);margin-bottom:4px}
 .faq-item p{margin:0;font-size:14.5px}
+
+/* — Login Google & papan skor global (aktif hanya bila config.js diisi) — */
+.auth-slot{display:inline-flex;align-items:center;gap:8px;flex:none}
+.auth-slot:empty{display:none}
+.auth-btn{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--line);color:var(--navy);font-family:var(--font-body);font-weight:700;font-size:13.5px;padding:7px 13px;border-radius:999px;box-shadow:var(--shadow-sm);cursor:pointer;transition:.15s}
+.auth-btn:hover{transform:translateY(-1px);border-color:#D9CCFF}
+.auth-chip{display:inline-flex;align-items:center;gap:8px;background:var(--ungu-soft);border:1.5px solid #D9CCFF;color:var(--navy);font-weight:800;font-size:14px;padding:4px 13px 4px 5px;border-radius:999px;box-shadow:var(--shadow-sm)}
+.auth-chip img{width:26px;height:26px;border-radius:50%;object-fit:cover;background:#fff}
+.auth-out{background:none;border:none;color:var(--muted);font-family:var(--font-body);font-weight:700;font-size:12.5px;cursor:pointer;padding:4px 2px}
+.auth-out:hover{color:var(--ungu)}
+@media(max-width:520px){.auth-btn span{display:none}.auth-btn{padding:7px 9px}.auth-chip span{display:none}.auth-chip{padding:4px 5px}}
+.lb-list{display:flex;flex-direction:column;gap:9px;margin-top:14px}
+.lb-row{display:flex;align-items:center;gap:13px;background:#fff;border:1.5px solid #F1EAFF;border-radius:16px;padding:10px 16px;box-shadow:var(--shadow-sm)}
+.lb-row.top{background:linear-gradient(120deg,#FFF7E0,#FFFDF4);border-color:var(--kuning)}
+.lb-rank{font-family:var(--font-display);font-weight:700;font-size:17px;color:var(--ungu);min-width:30px;text-align:center}
+.lb-row.top .lb-rank{color:#9A7410}
+.lb-avatar{width:38px;height:38px;border-radius:50%;object-fit:cover;background:var(--ungu-soft);flex:none}
+.lb-name{font-weight:800;color:var(--navy);font-size:15px;line-height:1.25}
+.lb-level{font-size:12.5px;color:var(--muted);font-weight:600}
+.lb-coins{margin-left:auto;font-family:var(--font-display);font-weight:700;font-size:16.5px;color:var(--navy);white-space:nowrap}
+.lb-note{background:#F4EFFF;border:1.5px dashed #C9B4FF;border-radius:16px;padding:15px 17px;font-size:14px;color:#463A75;margin-top:14px}
+.turnstile-slot{margin:14px 0 4px}
+.turnstile-slot:empty{margin:0}

@@ -25,6 +25,9 @@
       '<button type="submit" aria-label="Cari">'+searchSvg+'</button>'+
     '</form>'+
     coinChip+
+    // Slot login Google: diisi oleh auth.js HANYA bila config.js sudah diisi.
+    // Selama config kosong, span ini tetap kosong (mode tamu murni).
+    '<span id="auth-slot" class="auth-slot"></span>'+
   '</div></header>';
   var footer = ''+
   '<footer class="site"><div class="wrap">'+

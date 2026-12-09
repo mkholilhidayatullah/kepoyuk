@@ -38,11 +38,30 @@
     return quiz.results[best];
   }
 
+  // Bila pemain LOGIN (auth.js aktif & ada sesi), kirim event yang sama ke
+  // server. Server adalah sumber kebenaran saldo akun: chip koin diperbarui
+  // ke saldo server dan toast kedua menampilkan saldo itu. Bila server gagal
+  // atau pemain tamu, tidak terjadi apa-apa — mesin lokal tetap berlaku.
+  function serverAward(kind){
+    if(!window.KEPOYUK_AUTH || !KEPOYUK_AUTH.isLoggedIn()) return;
+    KEPOYUK_AUTH.awardEventServer(quiz.id, kind).then(function(res){
+      if(res && typeof res.balance === 'number'){
+        var chip = document.getElementById('coin-balance');
+        if(chip) chip.textContent = res.balance;
+        if(res.awarded > 0 && window.KYCoins){
+          setTimeout(function(){ KYCoins.toast('Saldo akun: ' + res.balance + ' Koin Kepo'); }, 1500);
+        }
+      }
+    });
+  }
+
   function renderResult(){
     var r = winner();
     try{ localStorage.setItem('kepoyuk_result_'+quiz.id, r.name); }catch(_){}
     var coinGain = 0;
+    var wasDone = !!(window.KYCoins && KYCoins.getDone()[quiz.id]);
     if(window.KYCoins) coinGain = KYCoins.awardComplete(quiz.id);
+    serverAward(wasDone ? 'complete_repeat' : 'complete_first');
     var shareText = 'Hasilku di kuis "'+quiz.title+'" di KepoYuk: '+r.name+' '+r.emoji+'\n'+r.desc+'\nKamu berani coba? Tebak hasilmu bakal beda!';
     root.innerHTML =
       '<div class="result-card"><img class="result-img" src="assets/img/result.png" alt="Ilustrasi perayaan hasil kuis KepoYuk">'+
@@ -65,6 +84,7 @@
         var sg = KYCoins.awardShare(quiz.id);
         if(sg > 0) setTimeout(function(){ KYCoins.toast('+'+sg+' Koin Kepo!'); }, 500);
       }
+      serverAward('share');
     });
     if(window.KYCoins && coinGain > 0){
       setTimeout(function(){ KYCoins.toast('+'+coinGain+' Koin Kepo!'); }, 450);
