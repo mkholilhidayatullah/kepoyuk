@@ -1,0 +1,4 @@
+Contact: https://kepoyuk.pages.dev/
+Expires: 2027-12-12T00:00:00.000Z
+Preferred-Languages: id, en
+Canonical: https://kepoyuk.pages.dev/.well-known/security.txt
